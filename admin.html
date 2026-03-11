@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Uber Flash - Admin</title>
+    <style>
+/* style.css - Mantém o mesmo código fornecido anteriormente */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: #000;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* App container */
+.app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    background: #000;
+    min-height: 100vh;
+    position: relative;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffc107;
+}
+
+/* Cards */
+.card {
+    background: #1a1a1a;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+}
+
+.card-header {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #ffc107;
+}
+
+/* Botões */
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    background: #ffc107;
+    color: #000;
+}
+
+.btn-primary:hover {
+    background: #ffca2c;
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background: #333;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #444;
+}
+
+/* Formulários */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    outline: none;
+    border-color: #ffc107;
+}
+
+/* Status indicators */
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-procurando {
+    background: #ffc107;
+    color: #000;
+}
+
+.status-aceito {
+    background: #17a2b8;
+    color: #fff;
+}
+
+.status-em_entrega {
+    background: #007bff;
+    color: #fff;
+}
+
+.status-finalizado {
+    background: #28a745;
+    color: #fff;
+}
+
+/* Lista de entregas */
+.entrega-item {
+    background: #1a1a1a;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #ffc107;
+}
+
+.entrega-item-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.entrega-valor {
+    color: #ffc107;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.entrega-local {
+    font-size: 14px;
+    color: #ccc;
+    margin: 5px 0;
+}
+
+/* Tabs de navegação */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    padding: 10px;
+    background: #1a1a1a;
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #ffc107;
+    color: #000;
+}
+
+/* Login/Register */
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #1a1a1a;
+    border-radius: 15px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    background: #333;
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.auth-tab.active {
+    background: #ffc107;
+    color: #000;
+}
+
+.auth-form {
+    display: block;
+}
+
+.auth-form.hidden {
+    display: none;
+}
+
+/* Informações do motoboy */
+.motoboy-info {
+    background: #333;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.motoboy-info p {
+    margin: 5px 0;
+}
+
+.motoboy-info a {
+    color: #25D366;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Utilitários */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none;
+}
+    </style>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 Painel Admin</h1>
+            <button id="logoutBtn" class="btn btn-secondary" style="width: auto; padding: 10px; display: none;">Sair</button>
+        </div>
+
+        <!-- Área de Autenticação -->
+        <div id="authArea" class="auth-container">
+            <h2 class="text-center mb-20">Login Administrativo</h2>
+            
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="admin@uberflash.com" value="joseaparecidosilvaa321@gmail.com">
+            </div>
+            <div class="input-group">
+                <label>Senha</label>
+                <input type="password" id="loginPassword" placeholder="******">
+            </div>
+            <button class="btn btn-primary" onclick="login()">Entrar</button>
+            <div id="loginError" class="text-center" style="color: #ff4444; margin-top: 10px; display: none;"></div>
+        </div>
+
+        <!-- Área Principal -->
+        <div id="mainArea" class="hidden">
+            <!-- Filtros -->
+            <div class="card">
+                <div class="card-header">Filtrar Entregas</div>
+                <select id="filtroStatus" class="btn btn-secondary" onchange="filtrarEntregas()">
+                    <option value="todos">Todos os status</option>
+                    <option value="procurando">🔍 Procurando motoboy</option>
+                    <option value="aceito">✅ Aceito</option>
+                    <option value="em_entrega">🛵 Em entrega</option>
+                    <option value="finalizado">🎉 Finalizado</option>
+                </select>
+            </div>
+
+            <!-- Estatísticas -->
+            <div class="card" id="estatisticas">
+                <div class="card-header">Estatísticas</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="text-center">
+                        <strong style="color: #ffc107;">Total</strong>
+                        <p id="totalEntregas">0</p>
+                    </div>
+                    <div class="text-center">
+                        <strong style="color: #ffc107;">Em andamento</strong>
+                        <p id="entregasAndamento">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de Entregas -->
+            <div id="entregasLista"></div>
+        </div>
+    </div>
+
+    <script>
+    // ============================================
+    // CONFIGURAÇÃO DO FIREBASE - ADMIN
+    // ============================================
+    const firebaseConfig = {
+        apiKey: "AIzaSyBSCGwRzGkfyYREBk9R9etbNWgghd2NRmU",
+        authDomain: "uber-entrega-bc28f.firebaseapp.com",
+        databaseURL: "https://uber-entrega-bc28f-default-rtdb.firebaseio.com",
+        projectId: "uber-entrega-bc28f",
+        storageBucket: "uber-entrega-bc28f.firebasestorage.app",
+        messagingSenderId: "59703521556",
+        appId: "1:59703521556:web:703a1a3534c494957c5201",
+        measurementId: "G-R619GR1CLW"
+    };
+
+    // Inicializar Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+
+    // ============================================
+    // CÓDIGO DO ADMIN
+    // ============================================
+    
+    let currentUser = null;
+    let unsubscribeEntregas = null;
+
+    // Aguardar o DOM carregar
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Admin page loaded');
+        
+        // Verificar estado de autenticação
+        auth.onAuthStateChanged(function(user) {
+            console.log('Auth state changed:', user ? user.email : 'No user');
+            
+            if (user) {
+                // Verificar se é admin (aceita qualquer um para teste, mas você pode restringir)
+                currentUser = user;
+                document.getElementById('authArea').classList.add('hidden');
+                document.getElementById('mainArea').classList.remove('hidden');
+                document.getElementById('logoutBtn').style.display = 'block';
+                carregarEntregas();
+                carregarEstatisticas();
+            } else {
+                document.getElementById('authArea').classList.remove('hidden');
+                document.getElementById('mainArea').classList.add('hidden');
+                document.getElementById('logoutBtn').style.display = 'none';
+            }
+        });
+    });
+
+    // Função de login
+    async function login() {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        const errorDiv = document.getElementById('loginError');
+        
+        if (!email || !password) {
+            errorDiv.textContent = 'Preencha email e senha';
+            errorDiv.style.display = 'block';
+            return;
+        }
+        
+        try {
+            errorDiv.style.display = 'none';
+            console.log('Tentando login com:', email);
+            
+            const userCredential = await auth.signInWithEmailAndPassword(email, password);
+            console.log('Login successful:', userCredential.user.email);
+            
+            // Limpar campo de senha
+            document.getElementById('loginPassword').value = '';
+            
+        } catch (error) {
+            console.error('Erro no login:', error);
+            
+            let mensagemErro = 'Erro ao fazer login: ';
+            switch (error.code) {
+                case 'auth/user-not-found':
+                    mensagemErro += 'Usuário não encontrado';
+                    break;
+                case 'auth/wrong-password':
+                    mensagemErro += 'Senha incorreta';
+                    break;
+                case 'auth/invalid-email':
+                    mensagemErro += 'Email inválido';
+                    break;
+                case 'auth/user-disabled':
+                    mensagemErro += 'Usuário desabilitado';
+                    break;
+                default:
+                    mensagemErro += error.message;
+            }
+            
+            errorDiv.textContent = mensagemErro;
+            errorDiv.style.display = 'block';
+        }
+    }
+
+    // Função para carregar estatísticas
+    async function carregarEstatisticas() {
+        try {
+            // Total de entregas
+            const totalSnapshot = await db.collection('entregas').get();
+            document.getElementById('totalEntregas').textContent = totalSnapshot.size;
+            
+            // Entregas em andamento
+            const andamentoSnapshot = await db.collection('entregas')
+                .where('status', 'in', ['procurando', 'aceito', 'em_entrega'])
+                .get();
+            document.getElementById('entregasAndamento').textContent = andamentoSnapshot.size;
+        } catch (error) {
+            console.error('Erro ao carregar estatísticas:', error);
+        }
+    }
+
+    // Função para carregar entregas com filtro
+    function carregarEntregas() {
+        if (unsubscribeEntregas) {
+            unsubscribeEntregas();
+        }
+
+        let query = db.collection('entregas').orderBy('data', 'desc');
+        
+        const filtro = document.getElementById('filtroStatus').value;
+        if (filtro !== 'todos') {
+            query = query.where('status', '==', filtro);
+        }
+
+        unsubscribeEntregas = query.onSnapshot((snapshot) => {
+            const lista = document.getElementById('entregasLista');
+            lista.innerHTML = '';
+
+            if (snapshot.empty) {
+                lista.innerHTML = '<div class="card text-center">📭 Nenhuma entrega encontrada</div>';
+                return;
+            }
+
+            snapshot.forEach(doc => {
+                const entrega = doc.data();
+                const entregaId = doc.id;
+                
+                // Formatar data
+                let dataFormatada = 'Data não disponível';
+                if (entrega.data) {
+                    if (entrega.data.toDate) {
+                        dataFormatada = entrega.data.toDate().toLocaleString('pt-BR');
+                    } else if (entrega.data.seconds) {
+                        dataFormatada = new Date(entrega.data.seconds * 1000).toLocaleString('pt-BR');
+                    }
+                }
+                
+                // Formatar valor
+                const valorFormatado = entrega.valor ? 
+                    parseFloat(entrega.valor).toFixed(2) : '0,00';
+                
+                lista.innerHTML += `
+                    <div class="card" style="margin-bottom: 15px; border-left: 4px solid ${getStatusColor(entrega.status)};">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <span class="status-badge status-${entrega.status}">${getStatusText(entrega.status)}</span>
+                            <span style="color: #ffc107; font-weight: bold; font-size: 18px;">R$ ${valorFormatado}</span>
+                        </div>
+                        
+                        <div style="font-size: 14px;">
+                            <p><strong>👤 Cliente:</strong> ${entrega.clienteNome || 'N/A'}<br>
+                            <small>📱 ${entrega.clienteTelefone || 'N/A'}</small></p>
+                            
+                            <p><strong>🛵 Motoboy:</strong> ${entrega.motoboyNome || '⏳ Aguardando'}<br>
+                            <small>${entrega.motoboyTelefone ? '📱 ' + entrega.motoboyTelefone : ''}</small></p>
+                            
+                            <p><strong>📍 Coleta:</strong> ${entrega.coleta || 'N/A'}</p>
+                            <p><strong>🎯 Entrega:</strong> ${entrega.entrega || 'N/A'}</p>
+                            
+                            <p><strong>📦 Descrição:</strong> ${entrega.descricao || 'N/A'}</p>
+                            
+                            <p><strong>🕐 Data:</strong> ${dataFormatada}</p>
+                            
+                            <p><strong>🆔 ID:</strong> <small>${entregaId}</small></p>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Atualizar estatísticas
+            carregarEstatisticas();
+        }, (error) => {
+            console.error('Erro ao carregar entregas:', error);
+            document.getElementById('entregasLista').innerHTML = 
+                '<div class="card text-center" style="color: #ff4444;">❌ Erro ao carregar entregas</div>';
+        });
+    }
+
+    // Funções auxiliares
+    function getStatusText(status) {
+        const statusMap = {
+            'procurando': '🔍 Procurando',
+            'aceito': '✅ Aceito',
+            'em_entrega': '🛵 Em entrega',
+            'finalizado': '🎉 Finalizado'
+        };
+        return statusMap[status] || status;
+    }
+
+    function getStatusColor(status) {
+        const colorMap = {
+            'procurando': '#ffc107',
+            'aceito': '#17a2b8',
+            'em_entrega': '#007bff',
+            'finalizado': '#28a745'
+        };
+        return colorMap[status] || '#666';
+    }
+
+    function filtrarEntregas() {
+        carregarEntregas();
+    }
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+        try {
+            if (unsubscribeEntregas) {
+                unsubscribeEntregas();
+            }
+            await auth.signOut();
+            console.log('Logout realizado com sucesso');
+        } catch (error) {
+            console.error('Erro ao fazer logout:', error);
+        }
+    });
+    </script>
+</body>
+</html>

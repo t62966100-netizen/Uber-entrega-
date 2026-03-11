@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Uber Flash - Motoboy</title>
+    <style>
+/* style.css - Mantém o mesmo código fornecido anteriormente */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: #000;
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* App container */
+.app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    background: #000;
+    min-height: 100vh;
+    position: relative;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ffc107;
+}
+
+/* Cards */
+.card {
+    background: #1a1a1a;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+}
+
+.card-header {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #ffc107;
+}
+
+/* Botões */
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    background: #ffc107;
+    color: #000;
+}
+
+.btn-primary:hover {
+    background: #ffca2c;
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background: #333;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #444;
+}
+
+/* Formulários */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    background: #333;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    outline: none;
+    border-color: #ffc107;
+}
+
+/* Status indicators */
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-procurando {
+    background: #ffc107;
+    color: #000;
+}
+
+.status-aceito {
+    background: #17a2b8;
+    color: #fff;
+}
+
+.status-em_entrega {
+    background: #007bff;
+    color: #fff;
+}
+
+.status-finalizado {
+    background: #28a745;
+    color: #fff;
+}
+
+/* Lista de entregas */
+.entrega-item {
+    background: #1a1a1a;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #ffc107;
+}
+
+.entrega-item-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.entrega-valor {
+    color: #ffc107;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.entrega-local {
+    font-size: 14px;
+    color: #ccc;
+    margin: 5px 0;
+}
+
+/* Tabs de navegação */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    padding: 10px;
+    background: #1a1a1a;
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #ffc107;
+    color: #000;
+}
+
+/* Login/Register */
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #1a1a1a;
+    border-radius: 15px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    background: #333;
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.auth-tab.active {
+    background: #ffc107;
+    color: #000;
+}
+
+.auth-form {
+    display: block;
+}
+
+.auth-form.hidden {
+    display: none;
+}
+
+/* Informações do motoboy */
+.motoboy-info {
+    background: #333;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.motoboy-info p {
+    margin: 5px 0;
+}
+
+.motoboy-info a {
+    color: #25D366;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Utilitários */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none;
+}
+    </style>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🛵 Motoboy</h1>
+            <button id="logoutBtn" class="btn btn-secondary" style="width: auto; padding: 10px;">Sair</button>
+        </div>
+
+        <!-- Área de Autenticação -->
+        <div id="authArea" class="auth-container">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="showAuthForm('login')">Login</button>
+                <button class="auth-tab" onclick="showAuthForm('register')">Cadastro</button>
+            </div>
+
+            <!-- Formulário de Login -->
+            <div id="loginForm" class="auth-form">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="motoboy@email.com">
+                </div>
+                <div class="input-group">
+                    <label>Senha</label>
+                    <input type="password" id="loginPassword" placeholder="******">
+                </div>
+                <button class="btn btn-primary" onclick="login()">Entrar</button>
+            </div>
+
+            <!-- Formulário de Cadastro -->
+            <div id="registerForm" class="auth-form hidden">
+                <div class="input-group">
+                    <label>Nome completo</label>
+                    <input type="text" id="regNome" placeholder="Seu nome">
+                </div>
+                <div class="input-group">
+                    <label>Telefone</label>
+                    <input type="tel" id="regTelefone" placeholder="(11) 99999-9999">
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="motoboy@email.com">
+                </div>
+                <div class="input-group">
+                    <label>Senha</label>
+                    <input type="password" id="regPassword" placeholder="******">
+                </div>
+                <button class="btn btn-primary" onclick="register()">Cadastrar</button>
+            </div>
+        </div>
+
+        <!-- Área Principal (após login) -->
+        <div id="mainArea" class="hidden">
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('disponiveis')">Disponíveis</button>
+                <button class="tab" onclick="showTab('atual')">Entrega Atual</button>
+            </div>
+
+            <!-- Tab: Entregas Disponíveis -->
+            <div id="disponiveisTab">
+                <div id="entregasLista"></div>
+            </div>
+
+            <!-- Tab: Entrega Atual -->
+            <div id="atualTab" class="hidden">
+                <div class="card">
+                    <div class="card-header">Entrega em Andamento</div>
+                    
+                    <div id="semEntregaAtual" class="text-center">
+                        <p>Nenhuma entrega em andamento</p>
+                    </div>
+
+                    <div id="entregaAtualInfo" class="hidden">
+                        <div class="status-badge status-aceito" id="statusAtualBadge">Aceito</div>
+
+                        <div class="mt-20">
+                            <p><strong>Cliente:</strong> <span id="clienteNome"></span></p>
+                            <p><strong>Telefone:</strong> <span id="clienteTelefone"></span></p>
+                            <p><strong>Coleta:</strong> <span id="coletaLocal"></span></p>
+                            <p><strong>Entrega:</strong> <span id="entregaLocal"></span></p>
+                            <p><strong>Descrição:</strong> <span id="descricaoProduto"></span></p>
+                            <p><strong>Valor:</strong> R$ <span id="valorEntrega"></span></p>
+                        </div>
+
+                        <div class="mt-20">
+                            <button id="iniciarBtn" class="btn btn-primary" onclick="iniciarEntrega()">Iniciar Entrega</button>
+                            <button id="emEntregaBtn" class="btn btn-primary hidden" onclick="emEntrega()">Mudar para Em Entrega</button>
+                            <button id="finalizarBtn" class="btn btn-primary hidden" onclick="finalizarEntrega()">Finalizar Entrega</button>
+                        </div>
+
+                        <a href="#" id="whatsappCliente" target="_blank" class="btn btn-secondary" style="display: block; text-align: center; margin-top: 10px;">
+                            📱 Falar com Cliente
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // ============================================
+    // CONFIGURAÇÃO DO FIREBASE - MOTOBOY
+    // ============================================
+    const firebaseConfig = {
+        apiKey: "AIzaSyBSCGwRzGkfyYREBk9R9etbNWgghd2NRmU",
+        authDomain: "uber-entrega-bc28f.firebaseapp.com",
+        databaseURL: "https://uber-entrega-bc28f-default-rtdb.firebaseio.com",
+        projectId: "uber-entrega-bc28f",
+        storageBucket: "uber-entrega-bc28f.firebasestorage.app",
+        messagingSenderId: "59703521556",
+        appId: "1:59703521556:web:703a1a3534c494957c5201",
+        measurementId: "G-R619GR1CLW"
+    };
+
+    // Inicializar Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const auth = firebase.auth();
+
+    // ============================================
+    // CÓDIGO DO MOTOBOY
+    // ============================================
+    
+    // Variáveis globais
+    let currentUser = null;
+    let currentEntrega = null;
+    let unsubscribeDisponiveis = null;
+    let unsubscribeAtual = null;
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', function() {
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                currentUser = user;
+                document.getElementById('authArea').classList.add('hidden');
+                document.getElementById('mainArea').classList.remove('hidden');
+                loadUserData();
+                carregarEntregasDisponiveis();
+                verificarEntregaAtual();
+            } else {
+                document.getElementById('authArea').classList.remove('hidden');
+                document.getElementById('mainArea').classList.add('hidden');
+            }
+        });
+    });
+
+    // Funções de Autenticação
+    function showAuthForm(type) {
+        document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.auth-form').forEach(form => form.classList.add('hidden'));
+        
+        if (type === 'login') {
+            document.querySelector('[onclick="showAuthForm(\'login\')"]').classList.add('active');
+            document.getElementById('loginForm').classList.remove('hidden');
+        } else {
+            document.querySelector('[onclick="showAuthForm(\'register\')"]').classList.add('active');
+            document.getElementById('registerForm').classList.remove('hidden');
+        }
+    }
+
+    async function login() {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+
+        try {
+            await auth.signInWithEmailAndPassword(email, password);
+        } catch (error) {
+            alert('Erro ao fazer login: ' + error.message);
+        }
+    }
+
+    async function register() {
+        const nome = document.getElementById('regNome').value;
+        const telefone = document.getElementById('regTelefone').value;
+        const email = document.getElementById('regEmail').value;
+        const password = document.getElementById('regPassword').value;
+
+        try {
+            const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+            await db.collection('usuarios').doc(userCredential.user.uid).set({
+                nome: nome,
+                telefone: telefone,
+                email: email,
+                tipo: 'motoboy'
+            });
+            alert('Cadastro realizado com sucesso!');
+        } catch (error) {
+            alert('Erro ao cadastrar: ' + error.message);
+        }
+    }
+
+    async function loadUserData() {
+        const doc = await db.collection('usuarios').doc(currentUser.uid).get();
+        if (doc.exists) {
+            currentUser.data = doc.data();
+        }
+    }
+
+    function carregarEntregasDisponiveis() {
+        if (unsubscribeDisponiveis) {
+            unsubscribeDisponiveis();
+        }
+
+        unsubscribeDisponiveis = db.collection('entregas')
+            .where('status', '==', 'procurando')
+            .orderBy('data', 'desc')
+            .onSnapshot(snapshot => {
+                const lista = document.getElementById('entregasLista');
+                lista.innerHTML = '';
+
+                if (snapshot.empty) {
+                    lista.innerHTML = '<div class="card text-center">Nenhuma entrega disponível no momento</div>';
+                    return;
+                }
+
+                snapshot.forEach(doc => {
+                    const entrega = doc.data();
+                    lista.innerHTML += `
+                        <div class="entrega-item">
+                            <div class="entrega-item-header">
+                                <span>📍 Entrega</span>
+                                <span class="entrega-valor">R$ ${entrega.valor.toFixed(2)}</span>
+                            </div>
+                            <div class="entrega-local">
+                                <strong>Coleta:</strong> ${entrega.coleta}
+                            </div>
+                            <div class="entrega-local">
+                                <strong>Entrega:</strong> ${entrega.entrega}
+                            </div>
+                            <div class="entrega-local">
+                                <strong>Descrição:</strong> ${entrega.descricao}
+                            </div>
+                            <button class="btn btn-primary" onclick="aceitarEntrega('${doc.id}')" style="margin-top: 10px;">
+                                Aceitar Entrega
+                            </button>
+                        </div>
+                    `;
+                });
+            });
+    }
+
+    async function aceitarEntrega(entregaId) {
+        try {
+            await db.collection('entregas').doc(entregaId).update({
+                status: 'aceito',
+                motoboyNome: currentUser.data.nome,
+                motoboyTelefone: currentUser.data.telefone,
+                motoboyEmail: currentUser.email,
+                motoboyId: currentUser.uid
+            });
+
+            showTab('atual');
+            alert('Entrega aceita com sucesso!');
+        } catch (error) {
+            alert('Erro ao aceitar entrega: ' + error.message);
+        }
+    }
+
+    function verificarEntregaAtual() {
+        if (unsubscribeAtual) {
+            unsubscribeAtual();
+        }
+
+        unsubscribeAtual = db.collection('entregas')
+            .where('motoboyId', '==', currentUser?.uid)
+            .where('status', 'in', ['aceito', 'em_entrega'])
+            .onSnapshot(snapshot => {
+                if (!snapshot.empty) {
+                    const doc = snapshot.docs[0];
+                    currentEntrega = { id: doc.id, ...doc.data() };
+                    atualizarEntregaAtual();
+                } else {
+                    document.getElementById('semEntregaAtual').classList.remove('hidden');
+                    document.getElementById('entregaAtualInfo').classList.add('hidden');
+                    currentEntrega = null;
+                }
+            });
+    }
+
+    function atualizarEntregaAtual() {
+        if (!currentEntrega) return;
+
+        document.getElementById('semEntregaAtual').classList.add('hidden');
+        document.getElementById('entregaAtualInfo').classList.remove('hidden');
+
+        // Atualizar informações
+        document.getElementById('clienteNome').textContent = currentEntrega.clienteNome;
+        document.getElementById('clienteTelefone').textContent = currentEntrega.clienteTelefone;
+        document.getElementById('coletaLocal').textContent = currentEntrega.coleta;
+        document.getElementById('entregaLocal').textContent = currentEntrega.entrega;
+        document.getElementById('descricaoProduto').textContent = currentEntrega.descricao;
+        document.getElementById('valorEntrega').textContent = currentEntrega.valor.toFixed(2);
+
+        // Atualizar status e botões
+        const statusBadge = document.getElementById('statusAtualBadge');
+        const iniciarBtn = document.getElementById('iniciarBtn');
+        const emEntregaBtn = document.getElementById('emEntregaBtn');
+        const finalizarBtn = document.getElementById('finalizarBtn');
+
+        statusBadge.textContent = getStatusText(currentEntrega.status);
+        statusBadge.className = 'status-badge status-' + currentEntrega.status;
+
+        if (currentEntrega.status === 'aceito') {
+            iniciarBtn.classList.remove('hidden');
+            emEntregaBtn.classList.add('hidden');
+            finalizarBtn.classList.add('hidden');
+        } else if (currentEntrega.status === 'em_entrega') {
+            iniciarBtn.classList.add('hidden');
+            emEntregaBtn.classList.remove('hidden');
+            finalizarBtn.classList.remove('hidden');
+        }
+
+        // Link do WhatsApp
+        const whatsappLink = `https://wa.me/55${currentEntrega.clienteTelefone.replace(/\D/g, '')}`;
+        document.getElementById('whatsappCliente').href = whatsappLink;
+    }
+
+    async function iniciarEntrega() {
+        try {
+            await db.collection('entregas').doc(currentEntrega.id).update({
+                status: 'em_entrega'
+            });
+        } catch (error) {
+            alert('Erro ao iniciar entrega: ' + error.message);
+        }
+    }
+
+    async function emEntrega() {
+        try {
+            await db.collection('entregas').doc(currentEntrega.id).update({
+                status: 'em_entrega'
+            });
+        } catch (error) {
+            alert('Erro ao atualizar status: ' + error.message);
+        }
+    }
+
+    async function finalizarEntrega() {
+        try {
+            await db.collection('entregas').doc(currentEntrega.id).update({
+                status: 'finalizado'
+            });
+            showTab('disponiveis');
+        } catch (error) {
+            alert('Erro ao finalizar entrega: ' + error.message);
+        }
+    }
+
+    function getStatusText(status) {
+        const statusMap = {
+            'aceito': '✅ Aceito',
+            'em_entrega': '🛵 Em entrega'
+        };
+        return statusMap[status] || status;
+    }
+
+    function showTab(tabName) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('#disponiveisTab, #atualTab').forEach(t => t.classList.add('hidden'));
+
+        if (tabName === 'disponiveis') {
+            document.querySelector('[onclick="showTab(\'disponiveis\')"]').classList.add('active');
+            document.getElementById('disponiveisTab').classList.remove('hidden');
+        } else {
+            document.querySelector('[onclick="showTab(\'atual\')"]').classList.add('active');
+            document.getElementById('atualTab').classList.remove('hidden');
+        }
+    }
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+        if (unsubscribeDisponiveis) unsubscribeDisponiveis();
+        if (unsubscribeAtual) unsubscribeAtual();
+        await auth.signOut();
+    });
+    </script>
+</body>
+</html>
